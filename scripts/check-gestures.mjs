@@ -7,7 +7,7 @@
 import os from "node:os";
 import { chromium } from "playwright";
 
-const URL = process.env.URL || "http://localhost:5174/solar-system/?nomodels";
+const URL = process.env.URL || "http://localhost:5174/?nomodels";
 const OUT = process.env.OUT || os.tmpdir();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];

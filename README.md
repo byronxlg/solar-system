@@ -5,11 +5,11 @@ them. Vite + React, with hand tracking running locally in the browser
 (MediaPipe Gesture Recognizer). No buttons, no server: a static site with
 two apps that share one kiosk.
 
-Live: https://byronxlg.com/solar-system/ (the sky) and
-https://byronxlg.com/solar-system/gong/ (the gong). A switcher top-right
+Live: https://solar-system.byronxlg.com/ (the sky) and
+https://solar-system.byronxlg.com/gong/ (the gong). A switcher top-right
 of each links to the other.
 
-[![solar-system in 20 seconds](https://byronxlg.com/solar-system/assets/brag.jpg)](https://byronxlg.com/solar-system/assets/brag.mp4)
+[![solar-system in 20 seconds](https://solar-system.byronxlg.com/assets/brag.jpg)](https://solar-system.byronxlg.com/assets/brag.mp4)
 
 <sub>solar-system in 20 seconds: point at Jupiter, fly there, then the gong. Click for the video.</sub>
 
@@ -18,9 +18,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173/solar-system/ in Chrome and allow the camera.
+Open http://localhost:5173/ in Chrome and allow the camera.
 
-Dev: `http://localhost:5173/solar-system/?nomodels` (or `VITE_NO_MODELS=1 npm run dev`)
+Dev: `http://localhost:5173/?nomodels` (or `VITE_NO_MODELS=1 npm run dev`)
 skips the gesture model so the page is up in a second. The kiosk runs with no
 detections and the `window.__view` / `__kiosk` hooks still drive the sky. Set
 `window.__fake = [{ gesture: "Open_Palm", x: 0.5, y: 0.5, size: 0.2 }]` and
@@ -188,8 +188,8 @@ back. `scripts/check-gong.mjs` drives all of it headless the way
 ## Deploying
 
 Operational docs: [runbook/](runbook/README.md). Static build to GitHub Pages: `.github/workflows/deploy.yml` builds on every
-push to `main` and publishes `dist/`. `vite.config.js` sets `base` to
-`/solar-system/` to match the project path and lists both pages
+push to `main` and publishes `dist/`. The site has its own hostname
+(`public/CNAME`, `solar-system.byronxlg.com`), so `vite.config.js` keeps `base` at `/`; it lists both pages
 (`index.html` and `gong/index.html`) as build inputs, so the gong lands at
 `dist/gong/`. MediaPipe's wasm runtime is copied
 from `node_modules` into `public/wasm` before dev and build
