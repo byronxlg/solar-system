@@ -8,7 +8,7 @@
 import os from "node:os";
 import { chromium } from "playwright";
 
-const URL = process.env.URL || "http://localhost:5174/solar-system/gong/?nomodels";
+const URL = process.env.URL || "http://localhost:5174/gong/?nomodels";
 const OUT = process.env.OUT || os.tmpdir();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
@@ -481,7 +481,7 @@ const play = async (frames, left = HANG_L, gap = 33) => {
   await sleep(50);
   check("wheel down shrinks", (await state()).goalSize < s0 * 1.12);
   const switcher = await ev(() => [...document.querySelectorAll(".apps a")].map((a) => [a.textContent, a.getAttribute("href")]));
-  check("app switcher links home", switcher.some(([t, h]) => t === "Solar system" && h.startsWith("/solar-system/")), JSON.stringify(switcher));
+  check("app switcher links home", switcher.some(([t, h]) => t === "Solar system" && /^\/(\?|$)/.test(h)), JSON.stringify(switcher));
   await ev(() => window.__gong.setSize(1));
   await sleep(500);
   await page.screenshot({ path: `${OUT}/g5-final.png` });

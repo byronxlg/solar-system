@@ -11,22 +11,23 @@ reviewed: 2026-09-22
 Two browser apps on one static site: the sky (fly through the solar system with your hands)
 and the gong (strike it with a full swing of the arm), both driven by MediaPipe hand and body
 tracking in the browser. Tier 3: nothing to keep alive. "Live" means
-https://byronxlg.com/solar-system/ and https://byronxlg.com/solar-system/gong/ return 200 and
+https://solar-system.byronxlg.com/ and https://solar-system.byronxlg.com/gong/ return 200 and
 the last `deploy.yml` run is green. If both hold, the project is healthy.
 
 ## Where it runs
 
 GitHub Pages, project site for `byronxlg/solar-system`, published from the `dist/` artifact
-by `deploy.yml` on every push to `main`. The user site has a custom domain, so the pages are
-served at `byronxlg.com/solar-system/` and the old `byronxlg.github.io/solar-system/` URLs
-301 there. No host on this Mac, no server, no secrets: the models are committed in
+by `deploy.yml` on every push to `main`. The repo's Pages custom domain is `solar-system.byronxlg.com`
+(`public/CNAME`; DNS-only CNAME to `byronxlg.github.io` in pdw `infra/main.tf`), its own
+hostname since 2026-12 (management D94). The old `byronxlg.com/solar-system/` URLs 301 there.
+No host on this Mac, no server, no secrets: the models are committed in
 `public/models` and the wasm runtime is copied from `node_modules` at build time.
 
 ## Objectives
 
 | Indicator | Target | Window | Measured by |
 | --- | --- | --- | --- |
-| Both pages return 200 | 99% of checks | 30 days | `curl -s -o /dev/null -w '%{http_code}' https://byronxlg.com/solar-system/` and `.../gong/` |
+| Both pages return 200 | 99% of checks | 30 days | `curl -s -o /dev/null -w '%{http_code}' https://solar-system.byronxlg.com/` and `.../gong/` |
 | A push to `main` is live within 10 min | every push | per push | `gh run list --workflow deploy.yml --limit 1` is `success` |
 
 Recovery targets: RTO 14 days (the `restore` SLA in `projects.yaml`). RPO not applicable:
