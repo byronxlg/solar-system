@@ -3,7 +3,7 @@ project: solar-system
 tier: 3
 owner: byron
 lifecycle: production
-reviewed: 2026-12-19
+reviewed: 2026-12-20
 ---
 
 # solar-system runbook
@@ -50,6 +50,7 @@ checks in [health-check.md](health-check.md).
 | [health-check.md](health-check.md) | How to tell it's working |
 | [diagnose.md](diagnose.md) | How to find what's wrong |
 | [escalation.md](escalation.md) | Who to tell |
+| [loops.md](loops.md) | How far an agent may go here |
 
 Tier 3 does not carry `dependencies.md` or `incidents/`; rollback lives in `deploy.md`.
 
