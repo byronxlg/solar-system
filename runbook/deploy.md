@@ -5,7 +5,7 @@ deploy_path: push-to-main
 rollback_minutes: 10
 ---
 
-# Updates
+# How to release it
 
 Everything reaches the site through `deploy.yml` on push to `main`; `main` is what is live.
 Work happens on a branch in a worktree and lands through a PR (`.claude/rules/git-workflow.md`),
@@ -44,13 +44,3 @@ two minutes. Do not re-deploy an old artifact by hand.
 | Node in `deploy.yml` (`node-version: 22`) | when 22 is within 6 months of EOL | PR | deploy run green |
 | GitHub Actions versions | when a major is released | PR | deploy run green |
 | Launch video (`brag/`, `public/assets/brag.*`) | when the kiosk, sky or gong changes visibly | `/brag` in this repo, then copy `brag/brag.mp4` and `brag/brag.jpg` to `public/assets/`, commit both, merge | `curl -sI https://solar-system.byronxlg.com/assets/brag.mp4` is 200; the README poster shows the new frame |
-
-## Things that are risky to change
-
-- `vite.config.js` `base` and `public/CNAME`: `base` must stay `/` while the site has its own
-  hostname (`solar-system.byronxlg.com`), or every asset 404s on Pages. `public/CNAME` pins the
-  hostname; the record is `solar_system_pages` in pdw `infra/main.tf`.
-- `scripts/copy-wasm.mjs` and the `public/models` files: a MediaPipe version bump can change
-  the wasm file names or the model format; check the loading pill in the kiosk after a bump.
-- Gesture thresholds (`src/useViewGestures.js`, `src/gong/useStrikeGestures.js`): only Byron
-  can test them with a real camera; keep changes behind the headless checks and small.
