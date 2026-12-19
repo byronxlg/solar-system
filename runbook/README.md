@@ -3,16 +3,15 @@ project: solar-system
 tier: 3
 owner: byron
 lifecycle: production
-reviewed: 2026-09-22
+reviewed: 2026-12-19
 ---
 
 # solar-system runbook
 
 Two browser apps on one static site: the sky (fly through the solar system with your hands)
 and the gong (strike it with a full swing of the arm), both driven by MediaPipe hand and body
-tracking in the browser. Tier 3: nothing to keep alive. "Live" means
-https://solar-system.byronxlg.com/ and https://solar-system.byronxlg.com/gong/ return 200 and
-the last `deploy.yml` run is green. If both hold, the project is healthy.
+tracking in the browser. Tier 3: nothing to keep alive. What healthy means is in
+[health-check.md](health-check.md).
 
 ## Where it runs
 
@@ -27,8 +26,8 @@ No host on this Mac, no server, no secrets: the models are committed in
 
 | Indicator | Target | Window | Measured by |
 | --- | --- | --- | --- |
-| Both pages return 200 | 99% of checks | 30 days | `curl -s -o /dev/null -w '%{http_code}' https://solar-system.byronxlg.com/` and `.../gong/` |
-| A push to `main` is live within 10 min | every push | per push | `gh run list --workflow deploy.yml --limit 1` is `success` |
+| Both pages return 200 | 99% of checks | 30 days | H1 and H2 in [health-check.md](health-check.md) |
+| A push to `main` is live within 10 min | every push | per push | H3 in [health-check.md](health-check.md) |
 
 Recovery targets: RTO 14 days (the `restore` SLA in `projects.yaml`). RPO not applicable:
 the repo is the source of truth.
@@ -40,7 +39,7 @@ the repo is the source of truth.
 | `deploy.yml` | GitHub Actions | on push to `main` | the build and the Pages deploy | GitHub's workflow failure email | [actions](https://github.com/byronxlg/solar-system/actions) |
 
 No off-host monitor and none is required at tier 3. The weekly fleet review runs the
-objective checks above.
+checks in [health-check.md](health-check.md).
 
 ## Files
 
@@ -48,10 +47,11 @@ objective checks above.
 | --- | --- |
 | [change.md](change.md) | How to make a change |
 | [deploy.md](deploy.md) | How to release it |
+| [health-check.md](health-check.md) | How to tell it's working |
+| [diagnose.md](diagnose.md) | How to find what's wrong |
 | [escalation.md](escalation.md) | Who to tell |
 
-Tier 3 does not carry `health-check.md`, `diagnose.md`, `dependencies.md` or `incidents/`; the
-objectives table above is the whole health check, and rollback lives in `deploy.md`.
+Tier 3 does not carry `dependencies.md` or `incidents/`; rollback lives in `deploy.md`.
 
 ## Schedules
 
@@ -62,5 +62,5 @@ objectives table above is the whole health check, and rollback lives in `deploy.
 ## Dashboards and logs
 
 - Actions runs: https://github.com/byronxlg/solar-system/actions ; `gh run list --workflow deploy.yml --limit 5`.
-- Pages: `gh api repos/byronxlg/solar-system/pages -q .status`.
+- Pages settings: H4 in [health-check.md](health-check.md).
 - Headless checks of the apps: `scripts/check-gestures.mjs` (sky) and `scripts/check-gong.mjs` (gong); both use `?nomodels`.
