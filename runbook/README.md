@@ -44,12 +44,14 @@ objective checks above.
 
 ## Files
 
-| Question | File |
+| File | |
 | --- | --- |
-| How do changes reach the site, how do I roll back? | [updates.md](updates.md) |
+| [change.md](change.md) | How to make a change |
+| [deploy.md](deploy.md) | How to release it |
+| [escalation.md](escalation.md) | Who to tell |
 
-Tier 3 does not carry `health.md`, `recovery.md`, `dependencies.md` or `incidents/`; the
-objectives table above is the whole health check, and rollback lives in `updates.md`.
+Tier 3 does not carry `health-check.md`, `diagnose.md`, `dependencies.md` or `incidents/`; the
+objectives table above is the whole health check, and rollback lives in `deploy.md`.
 
 ## Schedules
 
